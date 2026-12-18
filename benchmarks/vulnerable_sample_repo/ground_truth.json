@@ -1,0 +1,102 @@
+{
+  "benchmark_name": "vulnerable_sample_repo_v1",
+  "expected_issues": [
+    {
+      "id": "GT-01",
+      "file_path": "auth_service.py",
+      "line_start": 6,
+      "line_end": 6,
+      "keywords": ["secret", "github_token", "hardcoded"],
+      "severity": "Critical"
+    },
+    {
+      "id": "GT-02",
+      "file_path": "auth_service.py",
+      "line_start": 11,
+      "line_end": 11,
+      "keywords": ["md5", "hash", "weak"],
+      "severity": "Medium"
+    },
+    {
+      "id": "GT-03",
+      "file_path": "auth_service.py",
+      "line_start": 18,
+      "line_end": 19,
+      "keywords": ["sql", "injection", "execute"],
+      "severity": "Critical"
+    },
+    {
+      "id": "GT-04",
+      "file_path": "auth_service.py",
+      "line_start": 21,
+      "line_end": 21,
+      "keywords": ["none", "comparison"],
+      "severity": "Low"
+    },
+    {
+      "id": "GT-05",
+      "file_path": "auth_service.py",
+      "line_start": 32,
+      "line_end": 32,
+      "keywords": ["bare", "except"],
+      "severity": "Medium"
+    },
+    {
+      "id": "GT-06",
+      "file_path": "order_processor.py",
+      "line_start": 4,
+      "line_end": 4,
+      "keywords": ["mutable", "default"],
+      "severity": "Medium"
+    },
+    {
+      "id": "GT-07",
+      "file_path": "order_processor.py",
+      "line_start": 13,
+      "line_end": 14,
+      "keywords": ["unreachable"],
+      "severity": "Medium"
+    },
+    {
+      "id": "GT-08",
+      "file_path": "order_processor.py",
+      "line_start": 19,
+      "line_end": 19,
+      "keywords": ["division", "zero"],
+      "severity": "High"
+    },
+    {
+      "id": "GT-09",
+      "file_path": "frontend_widget.tsx",
+      "line_start": 4,
+      "line_end": 4,
+      "keywords": ["xss", "dangerouslysetinnerhtml"],
+      "severity": "High"
+    },
+    {
+      "id": "GT-10",
+      "file_path": "frontend_widget.tsx",
+      "line_start": 8,
+      "line_end": 8,
+      "keywords": ["eval"],
+      "severity": "High"
+    }
+  ],
+  "rag_queries": [
+    {
+      "query": "How does authenticate_user check passwords?",
+      "expected_file": "auth_service.py",
+      "expected_symbol": "authenticate_user"
+    },
+    {
+      "query": "Where is discount calculated for gold tier?",
+      "expected_file": "order_processor.py",
+      "expected_symbol": "calculate_discount"
+    },
+    {
+      "query": "Which React widget renders HTML bio?",
+      "expected_file": "frontend_widget.tsx",
+      "expected_symbol": "ProfileBioWidget"
+    }
+  ]
+}
